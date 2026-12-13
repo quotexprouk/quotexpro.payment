@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Market QX — Trading Platform</title>
+    <meta
+      name="description"
+      content="Responsive multi-asset options and FX trading terminal with live candlestick charts, tournaments, signals, and account management."
+    />
+    <meta property="og:title" content="Market QX — Trading Platform" />
+    <meta
+      property="og:description"
+      content="Responsive multi-asset options and FX trading terminal with live candlestick charts, tournaments, signals, and account management."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-root">
+      <!-- MAIN APP SHELL (1% blurred when on Chart screen and overlays closed) -->
+      <div id="appShell" class="app-shell chart-blurred">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="header-left">
+            <!-- Brand Logo & Name: Hidden on mobile, shown on Windows / Laptop / Tablet (768px+) -->
+            <button type="button" id="topBrandBtn" class="brand-btn" aria-label="Quotex Pro">
+              <img
+                src="assets/aistudio/quotex-white-logo-transparent_3de1cf84.png"
+                alt="Quotex Pro"
+                class="brand-logo-img"
+              />
+              <span class="brand-name">QUOTEX <span>PRO</span></span>
+            </button>
+
+            <!-- Masked Balance Pill -->
+            <button type="button" id="topBalanceBtn" class="balance-pill" aria-label="Account balance">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9BA3B8" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span class="balance-stars font-mono-num">******* *******</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9BA3B8" stroke-width="2.2">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <!-- Notification Bell -->
+            <button type="button" id="topBellBtn" class="bell-btn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span id="bellBadge" class="bell-badge">1</span>
+            </button>
+          </div>
+
+          <button type="button" id="topDepositBtn" class="deposit-top-btn">Deposit</button>
+        </header>
+
+        <!-- Workspace: Desktop Side Rail + Main Viewport -->
+        <div class="workspace">
+          <!-- Left Sidebar Rail (Desktop/Tablet) -->
+          <aside class="side-rail" aria-label="Primary navigation">
+            <button type="button" id="rail-chart" class="rail-btn active" title="Trade">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 4 4 5-6" />
+              </svg>
+            </button>
+
+            <button type="button" id="rail-help" class="rail-btn" title="Help & Support">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+              </svg>
+            </button>
+
+            <button type="button" id="rail-profile" class="rail-btn" title="Account">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </button>
+
+            <button type="button" id="rail-tournaments" class="rail-btn" title="Tournaments">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+              <span class="nav-count-badge">6</span>
+            </button>
+
+            <button type="button" id="rail-more" class="rail-btn" title="More">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </button>
+          </aside>
+
+          <!-- Main Viewport -->
+          <main id="mainViewport" class="main-viewport chart-layout">
+            <!-- Chart Stage -->
+            <section id="chartScreenView" class="chart-stage">
+              <canvas id="marketCanvas"></canvas>
+
+              <!-- Telemetry: Live Clock + High + Pair -->
+              <div class="chart-telemetry">
+                <div class="clock-row">
+                  <span class="clock-dot"></span>
+                  <span id="chartClockText" class="font-mono-num">00:00:00 UTC+6</span>
+                </div>
+                <div class="high-row">
+                  <span>High: <strong id="highPriceText" class="font-mono-num" style="color: #ffffff">0.61820</strong></span>
+                  <button type="button" id="chartInfoBtn" class="pair-info-dot" aria-label="Pair information">i</button>
+                  <span>CAD/CHF (OTC)</span>
+                </div>
+              </div>
+
+              <!-- Left Chart Overlay Controls -->
+              <div class="chart-left-controls">
+                <button type="button" id="chartDotsBtn" class="chart-tool-btn" aria-label="Chart indicators">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="5" cy="12" r="2" />
+                    <circle cx="12" cy="12" r="2" />
+                    <circle cx="19" cy="12" r="2" />
+                  </svg>
+                </button>
+
+                <button type="button" id="chartBriefcaseBtn" class="chart-tool-btn" aria-label="Open trades">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                  <span class="trades-badge">0</span>
+                </button>
+
+                <div class="mini-tournament-wrap">
+                  <button type="button" id="miniTournamentBtn" class="mini-tournament-thumb" aria-label="Tournaments">
+                    <img src="assets/cropped/mini_tournament_thumb.png" alt="Tournament" />
+                  </button>
+                  <button type="button" id="miniTournamentToggle" class="mini-tournament-toggle" aria-label="Toggle tournament card">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="m18 15-6-6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Trade Execution Panel -->
+            <aside id="tradePanelView" class="trade-panel">
+              <div>
+                <div class="pair-row">
+                  <button type="button" class="pair-select-btn" data-deposit-trigger>
+                    <div class="pair-flags">
+                      <!-- CAD Flag Circle -->
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" fill="#fff" />
+                        <rect width="6" height="24" fill="#d80621" />
+                        <rect x="18" width="6" height="24" fill="#d80621" />
+                        <path d="M12 6l1.3 3.2 2.9-.5-1.6 2.5 1.9 1.6-2.5.4.4 2.8-2.4-1.4-2.4 1.4.4-2.8-2.5-.4 1.9-1.6-1.6-2.5 2.9.5z" fill="#d80621" />
+                      </svg>
+                      <!-- CHF Flag Circle -->
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" fill="#d52b1e" />
+                        <rect x="10" y="5" width="4" height="14" fill="#fff" />
+                        <rect x="5" y="10" width="14" height="4" fill="#fff" />
+                      </svg>
+                    </div>
+                    <span class="pair-label">CAD/CHF (OTC)</span>
+                    <span class="pair-payout font-mono-num">92%</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9BA3B8" stroke-width="2.2">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  <button type="button" class="pending-btn" data-deposit-trigger>
+                    <span class="pending-label">Pending Trade</span>
+                    <span class="pending-pill"><span class="pending-dot"></span></span>
+                  </button>
+                </div>
+
+                <div class="time-inv-grid" style="margin-top: 12px">
+                  <div class="notched-field">
+                    <span class="notched-label">Time</span>
+                    <button type="button" class="time-box-btn font-mono-num" data-deposit-trigger>
+                      <span id="expTimeLabel">00:00</span>
+                    </button>
+                  </div>
+
+                  <div class="notched-field">
+                    <span class="notched-label">Investment</span>
+                    <div class="inv-box">
+                      <button type="button" class="step-circle-btn" data-deposit-trigger aria-label="Decrease amount">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                          <path d="M5 12h14" />
+                        </svg>
+                      </button>
+                      <div class="inv-input-wrap font-mono-num">
+                        <input
+                          type="number"
+                          class="inv-input font-mono-num"
+                          value="10"
+                          readonly
+                          data-deposit-trigger
+                          aria-label="Investment amount"
+                        />
+                        <span style="font-size: 14px; font-weight: 600; color: #ffffff">$</span>
+                      </div>
+                      <button type="button" class="step-circle-btn" data-deposit-trigger aria-label="Increase amount">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </button>
+                    </div>
+                    <button type="button" class="switch-badge-btn" data-deposit-trigger>SWITCH</button>
+                  </div>
+                </div>
+
+                <div class="desktop-presets" style="margin-top: 14px">
+                  <button type="button" class="desktop-preset-btn active font-mono-num" data-deposit-trigger>$10</button>
+                  <button type="button" class="desktop-preset-btn font-mono-num" data-deposit-trigger>$50</button>
+                  <button type="button" class="desktop-preset-btn font-mono-num" data-deposit-trigger>$100</button>
+                  <button type="button" class="desktop-preset-btn font-mono-num" data-deposit-trigger>$500</button>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <div class="payout-row">
+                  <span>Payout:</span>
+                  <span class="payout-dots"></span>
+                  <span class="payout-val font-mono-num">$19.20</span>
+                </div>
+
+                <div class="trade-actions-grid">
+                  <button type="button" class="trade-btn buy" data-deposit-trigger>
+                    <span>Up</span>
+                    <span class="trade-btn-circle">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                      </svg>
+                    </span>
+                  </button>
+                  <button type="button" class="trade-btn sell" data-deposit-trigger>
+                    <span>Down</span>
+                    <span class="trade-btn-circle">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                        <path d="M12 5v14M5 12l7 7 7-7" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Secondary Views (Help & Tournaments) -->
+            <section
+              id="helpScreenView"
+              class="hidden"
+              style="flex: 1; display: flex; flex-direction: column; min-height: 0"
+            ></section>
+            <section
+              id="tournamentsScreenView"
+              class="hidden"
+              style="flex: 1; display: flex; flex-direction: column; min-height: 0"
+            ></section>
+          </main>
+        </div>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <button type="button" id="mob-chart" class="mobile-nav-btn active" aria-label="Trade">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18" />
+              <path d="m7 14 4-4 4 4 5-6" />
+            </svg>
+          </button>
+
+          <button type="button" id="mob-help" class="mobile-nav-btn" aria-label="Help">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button type="button" id="mob-profile" class="mobile-nav-btn" aria-label="Profile">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+
+          <button type="button" id="mob-tournaments" class="mobile-nav-btn" aria-label="Tournaments">
+            <span class="mobile-nav-icon-wrap">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+              <span class="nav-count-badge">6</span>
+            </span>
+          </button>
+
+          <button type="button" id="mob-more" class="mobile-nav-btn" aria-label="More">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2" />
+              <circle cx="12" cy="12" r="2" />
+              <circle cx="12" cy="19" r="2" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- CRISP DEPOSIT GATE MODAL (Shows after 4 seconds, stays crisp above 1% blurred chart) -->
+      <div id="depositGateModal" class="gate-backdrop hidden">
+        <div class="gate-card">
+          <div class="gate-logo-box">
+            <img
+              src="assets/aistudio/quotex-white-logo-transparent_3de1cf84.png"
+              alt="Quotex Pro"
+            />
+          </div>
+          <div class="gate-brand-row">
+            <span class="gate-brand-title">QUOTEX</span>
+            <span class="gate-pro-badge">PRO</span>
+          </div>
+          <div class="gate-divider"></div>
+          <p class="gate-message">Please deposit now for active your quotex pro account</p>
+          <button type="button" id="gateDepositBtn" class="gate-deposit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Deposit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS DRAWER -->
+      <div id="notificationsOverlay" class="drawer-backdrop hidden">
+        <div class="drawer-panel">
+          <div class="drawer-head">
+            <h2 style="font-size: 18px; font-weight: 700; color: #ffffff">Notifications</h2>
+            <div style="display: flex; align-items: center; gap: 14px">
+              <button type="button" id="notifMarkReadBtn" style="font-size: 13px; font-weight: 600; color: #2b99ff">
+                Mark all as read
+              </button>
+              <button type="button" id="notifCloseBtn" class="icon-close-btn" aria-label="Close notifications">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="drawer-body">
+            <div
+              style="
+                background: #232837;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 12px;
+                overflow: hidden;
+              "
+            >
+              <img
+                src="assets/cropped/notif_race_banner.png"
+                alt="Trader of the Year 2026"
+                style="width: 100%; height: auto; display: block"
+              />
+              <div style="padding: 16px">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px">
+                  <span style="font-size: 15px; font-weight: 700; color: #ffffff">Trader of the Year 2026</span>
+                  <span
+                    id="notifUnreadDot"
+                    style="width: 8px; height: 8px; border-radius: 9999px; background: #2b99ff"
+                  ></span>
+                </div>
+                <p style="font-size: 13px; color: #9ba3b8; line-height: 1.5; margin-bottom: 12px">
+                  Join the $300,000 global championship tournament and compete with active traders worldwide.
+                </p>
+                <button
+                  type="button"
+                  id="notifJoinLink"
+                  style="font-size: 13px; font-weight: 700; color: #2b99ff"
+                >
+                  Open Tournaments &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEPOSIT FLOW SCREENS (Step 1: Methods, Step 2: Amount & Promo, Step 3: Bitnbox QR) -->
+      <div id="depositStep1And2" class="deposit-screen hidden"></div>
+      <div id="depositStep3Qr" class="bitnbox-screen hidden"></div>
+
+      <!-- GENERIC MODAL (Info / Confirmations / Maintenance Notice) -->
+      <div id="genericModalBackdrop" class="modal-backdrop hidden">
+        <div class="modal-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px">
+            <h3 id="genericModalTitle" style="font-size: 16px; font-weight: 700; color: #ffffff">Notice</h3>
+            <button type="button" id="genericModalCloseBtn" class="icon-close-btn" aria-label="Close modal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div id="genericModalBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

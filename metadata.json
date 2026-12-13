@@ -1,0 +1,6 @@
+{
+  "name": "Market QX — Trading Platform",
+  "description": "Responsive multi-asset options and FX trading terminal with live candlestick charts, tournaments, signals, and account management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
